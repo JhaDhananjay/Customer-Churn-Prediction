@@ -1,0 +1,68 @@
+1) Project Info 
+	Customer Churn Prediction - Model Evaluation
+	Dataset Size: 100,000 rows
+	Train-Test Split: 80-20
+	Target Variable: Churn (1 = Yes, 0 = No)
+	Class Distribution: 33% churn, 67% non-churn
+
+2) Model Performance Comparison
+	Model: Logistic Regression
+	----------------------------------------
+	Accuracy: 0.712
+	Precision (Churn): 0.55
+	Recall (Churn): 0.68
+	F1-Score (Churn): 0.61
+	ROC-AUC: 0.78
+
+	Confusion Matrix:
+	[[9719 3652]
+	 [2107 4522]]
+
+	--------------------------------------------------
+
+	Model: Decision Tree
+	----------------------------------------
+	Accuracy: 0.762
+	Precision (Churn): 0.67
+	Recall (Churn): 0.56
+	F1-Score (Churn): 0.61
+	ROC-AUC: 0.80
+
+	Confusion Matrix:
+	[[11521 1850]
+	 [2906 3723]]
+
+	--------------------------------------------------
+
+	Model: Random Forest
+	----------------------------------------
+	Accuracy: 0.761
+	Precision (Churn): 0.67
+	Recall (Churn): 0.56
+	F1-Score (Churn): 0.61
+	ROC-AUC: 0.81
+
+	Confusion Matrix:
+	[[11527 1844]
+	 [2922 3707]]
+
+3) Key Observations :
+
+	- Logistic Regression achieved the highest recall (0.68), making it most effective at identifying churn customers.
+	- Decision Tree and Random Forest achieved higher accuracy and precision but lower recall.
+	- Tree-based models missed more churners compared to Logistic Regression.
+	- Random Forest achieved the highest ROC-AUC (0.81), indicating strong class separability.
+
+4) Final Model Selection :
+
+	Final Model Selected: Logistic Regression
+
+	Reason:
+	Although tree-based models achieved higher accuracy and ROC-AUC, Logistic Regression was selected due to its higher recall for churn prediction. In a business context, missing a churner leads to revenue loss, whereas false positives only incur a smaller cost such as retention offers.
+
+5) Business Interpretations :
+
+	Business Insight:
+		The model successfully identifies approximately 68% of customers likely to churn. This enables the business to proactively target at risk customers with retention strategies such as discounts, personalized offers, or improved services.
+
+	Customers with short tenure, month-to-month contracts, and higher monthly charges are at the highest risk of churn.
